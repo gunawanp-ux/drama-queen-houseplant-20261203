@@ -10,11 +10,12 @@ import os
 LINE = "You watered the succulent. The succulent! I have wilted in high definition for nine days and you chose the plant that drinks once a month."
 
 MAX_CHARS = 140
+MIN_CHARS = 1
 
 
 def main():
     line = LINE.strip()
-    assert line, "entry must not be blank"
+    assert len(line) >= MIN_CHARS, "entry must be at least 1 character"
     assert "\n" not in line, "entry must be a single line"
     assert len(line) <= MAX_CHARS, (
         f"entry is {len(line)} characters, over the {MAX_CHARS} limit"
